@@ -1,0 +1,255 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #0d0d0d;
+    color: white;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background:  url("../img/f1.jpeg") center/cover no-repeat;
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 600px;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.buttons a {
+    padding: 12px 30px;
+    background: #00ffaa;
+    color: black;
+    margin: 10px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.buttons a:hover {
+    background: white;
+}
+
+/* SOBRE */
+.sobre, .nos {
+    padding: 100px 10%;
+    text-align: justify;
+    background: #111;
+}
+
+.sobre h2, .nos h2{
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.grupo {
+    margin-bottom: 80px;
+}
+
+.grupo h3 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #00ffaa;
+    border-left: 4px solid #00ffaa;
+    padding-left: 15px;
+}
+.membro {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    background: #0d0d0d;
+    padding: 30px;
+    border-radius: 20px;
+    transition: transform 0.3s ease;
+}
+
+.membro:hover {
+    transform: translateY(-5px);
+}
+
+.membro img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #00ffaa;
+}
+
+.membro .info h4 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.membro .info p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+
+
+/* PROJETOS */
+.projetos, .materias, .apoiadores {
+    padding: 100px 5%;
+    overflow: hidden;
+}
+
+.projetos h2, .materias h2, .apoiadores h2{
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+.scroll-container {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 30px;
+}
+
+.scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+    background: #00ffaa;
+    border-radius: 10px;
+}
+
+/* Cards */
+.scroll-container {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding: 40px;
+}
+
+/* CARDS */
+.card {
+    min-width: 240px;
+    height: 320px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    background: url("https://images.unsplash.com/photo-1517694712202-14dd9538aa97") center/cover;
+}
+
+/* Camada de desfoque */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    filter: blur(4px);
+    transform: scale(1.1);
+}
+
+/* Escurecimento */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+/* Texto */
+.card span {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 15px black;
+}
+
+/* HOVER */
+.card:hover {
+    transform: scale(1.15);
+    z-index: 5;
+}
+.card {
+    text-decoration: none;
+}
+
+
+/* FOOTER */
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-card h3,
+.footer-card h4 {
+    color: #00ffaa;
+    margin-bottom: 15px;
+}
+
+.footer-card p {
+    font-size: 0.95rem;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+
+
+@media (max-width: 768px) {
+    .membro {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .membro img {
+        margin-bottom: 20px;
+    }
+}
